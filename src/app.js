@@ -21,8 +21,10 @@ const setupSwagger = require('./config/swagger');
 setupSwagger(app);
 
 // ── DAY 2 – API Routes ─────────────────────────────────────
-const authRoutes = require('./routes/auth.routes');
-app.use('/api/v1/auth', authRoutes);
+const authRoutes    = require('./routes/auth.routes');
+const productRoutes = require('./routes/product.routes');
+app.use('/api/v1/auth',     authRoutes);
+app.use('/api/v1/products', productRoutes);
 
 // ── Health-check ───────────────────────────────────────────
 app.get('/health', (req, res) => {

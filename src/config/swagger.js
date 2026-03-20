@@ -8,11 +8,9 @@ const options = {
   definition: {
     openapi: '3.0.0',
     info: {
-      title: 'E-Commerce Auth API',
+      title: 'E-Commerce API',
       version: '1.0.0',
-      description:
-        'Register & Login API for an e-commerce platform. ' +
-        'Day 2: register & login  |  Day 3: protected getMe route.',
+      description: 'E-Commerce REST API — Auth (register, login, profile) & Product Management (CRUD + Search)',
     },
     servers: [
       {
@@ -75,6 +73,45 @@ const options = {
             success: { type: 'boolean', example: false },
             status: { type: 'string', example: 'fail' },
             message: { type: 'string', example: 'Email already registered' },
+          },
+        },
+        Product: {
+          type: 'object',
+          properties: {
+            id:          { type: 'string',  example: '1' },
+            name:        { type: 'string',  example: 'Classic T-Shirt' },
+            description: { type: 'string',  example: 'Soft cotton tee' },
+            price:       { type: 'number',  example: 29.99 },
+            category:    { type: 'string',  example: 'clothing' },
+            stock:       { type: 'integer', example: 150 },
+            imageUrl:    { type: 'string',  example: 'https://example.com/tshirt.jpg' },
+            createdAt:   { type: 'string',  format: 'date-time' },
+            updatedAt:   { type: 'string',  format: 'date-time' },
+          },
+        },
+        ProductInput: {
+          type: 'object',
+          required: ['name', 'price'],
+          properties: {
+            name:        { type: 'string',  example: 'Classic T-Shirt' },
+            description: { type: 'string',  example: 'Soft cotton tee' },
+            price:       { type: 'number',  example: 29.99 },
+            category:    { type: 'string',  example: 'clothing' },
+            stock:       { type: 'integer', example: 150 },
+            imageUrl:    { type: 'string',  example: 'https://example.com/tshirt.jpg' },
+          },
+        },
+        ProductResponse: {
+          type: 'object',
+          properties: {
+            success: { type: 'boolean', example: true },
+            message: { type: 'string',  example: 'Product created' },
+            data: {
+              type: 'object',
+              properties: {
+                product: { '$ref': '#/components/schemas/Product' },
+              },
+            },
           },
         },
       },

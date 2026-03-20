@@ -77,6 +77,11 @@ const globalErrorHandler = (err, req, res, next) => {
   let error = Object.assign(Object.create(Object.getPrototypeOf(err)), err);
 
   // Mongoose "buffering timed out" / no DB connection
+  // ZodError safety-net (if it somehow bypasses the validate middleware)
+  if (error.name === 'ZodError') {
+    const messages = (error.errors || []).map((e) => `${e.path.join('.') || 'input'}: ${e.message}`);
+    error = new AppError(messages.join(' | '), 422);
+  }
   if (error.name === 'MongooseError' || error.name === 'MongoServerSelectionError') {
     error = new AppError('Database is currently unavailable. Please try again later.', 503);
   }
