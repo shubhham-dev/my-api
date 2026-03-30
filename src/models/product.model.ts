@@ -1,12 +1,40 @@
 // ─────────────────────────────────────────
 //  SQLite Product Model
-//  Operations: create, findAll, findById,
-//              findByIdAndUpdate, deleteById
 // ─────────────────────────────────────────
-const { getDB } = require('../config/db');
+import { getDB } from '../config/db';
 
-// Maps a raw SQLite row → clean JS object
-const _buildDoc = (row) => {
+interface ProductRow {
+  id: number;
+  name: string;
+  description: string;
+  price: number;
+  category: string;
+  stock: number;
+  image_url: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ProductDoc {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  category: string;
+  stock: number;
+  imageUrl: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface FindAllResult {
+  products: ProductDoc[];
+  total: number;
+  page: number;
+  pages: number;
+}
+
+const _buildDoc = (row: ProductRow | undefined): ProductDoc | null => {
   if (!row) return null;
   return {
     id:          String(row.id),
@@ -22,28 +50,23 @@ const _buildDoc = (row) => {
 };
 
 const Product = {
-  /**
-   * Create a new product
-   */
-  create({ name, description = '', price, category = 'general', stock = 0, imageUrl = '' }) {
+  create({ name, description = '', price, category = 'general', stock = 0, imageUrl = '' }: {
+    name: string; description?: string; price: number; category?: string; stock?: number; imageUrl?: string;
+  }): Promise<ProductDoc> {
     const db     = getDB();
     const result = db
       .prepare(`INSERT INTO products (name, description, price, category, stock, image_url)
                 VALUES (?, ?, ?, ?, ?, ?)`)
       .run(name.trim(), description.trim(), price, category.trim(), stock, imageUrl.trim());
-    const row = db.prepare('SELECT * FROM products WHERE id = ?').get(result.lastInsertRowid);
-    return Promise.resolve(_buildDoc(row));
+    const row = db.prepare('SELECT * FROM products WHERE id = ?').get(result.lastInsertRowid) as ProductRow;
+    return Promise.resolve(_buildDoc(row) as ProductDoc);
   },
 
-  /**
-   * Get all products with optional search + pagination
-   * @param {object} opts - { search, category, page, limit }
-   */
-  findAll({ search = '', category = '', page = 1, limit = 10 } = {}) {
+  findAll({ search = '', category = '', page = 1, limit = 10 } = {}): Promise<FindAllResult> {
     const db     = getDB();
     const offset = (page - 1) * limit;
-    const params = [];
-    const conditions = [];
+    const params: (string | number)[] = [];
+    const conditions: string[] = [];
 
     if (search) {
       conditions.push(`(name LIKE ? OR description LIKE ?)`);
@@ -57,41 +80,33 @@ const Product = {
     const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
 
     const rows  = db.prepare(`SELECT * FROM products ${where} ORDER BY id DESC LIMIT ? OFFSET ?`)
-                    .all(...params, limit, offset);
-    const total = db.prepare(`SELECT COUNT(*) as count FROM products ${where}`)
-                    .get(...params).count;
+                    .all(...params, limit, offset) as ProductRow[];
+    const total = (db.prepare(`SELECT COUNT(*) as count FROM products ${where}`)
+                    .get(...params) as { count: number }).count;
 
     return Promise.resolve({
-      products: rows.map(_buildDoc),
+      products: rows.map((r) => _buildDoc(r) as ProductDoc),
       total,
       page,
       pages: Math.ceil(total / limit),
     });
   },
 
-  /**
-   * Get one product by ID
-   */
-  findById(id) {
+  findById(id: string | number): Promise<ProductDoc | null> {
     const db  = getDB();
-    const row = db.prepare('SELECT * FROM products WHERE id = ? LIMIT 1').get(String(id));
+    const row = db.prepare('SELECT * FROM products WHERE id = ? LIMIT 1').get(String(id)) as ProductRow | undefined;
     return Promise.resolve(_buildDoc(row));
   },
 
-  /**
-   * Update a product by ID — only provided fields are changed
-   */
-  findByIdAndUpdate(id, updates) {
+  findByIdAndUpdate(id: string | number, updates: Record<string, unknown>): Promise<ProductDoc | null> {
     const db      = getDB();
     const ALLOWED = ['name', 'description', 'price', 'category', 'stock', 'image_url'];
-
-    // Map camelCase keys from request body → snake_case DB columns
-    const KEY_MAP = { imageUrl: 'image_url' };
-    const fields  = [];
-    const values  = [];
+    const KEY_MAP: Record<string, string> = { imageUrl: 'image_url' };
+    const fields: string[] = [];
+    const values: unknown[] = [];
 
     for (const [k, v] of Object.entries(updates)) {
-      const col = KEY_MAP[k] || k;
+      const col = KEY_MAP[k] ?? k;
       if (ALLOWED.includes(col)) {
         fields.push(`${col} = ?`);
         values.push(typeof v === 'string' ? v.trim() : v);
@@ -102,20 +117,17 @@ const Product = {
 
     values.push(String(id));
     db.prepare(`UPDATE products SET ${fields.join(', ')}, updated_at = datetime('now') WHERE id = ?`)
-      .run(...values);
+      .run(...(values as Parameters<typeof db.prepare>));
 
-    const row = db.prepare('SELECT * FROM products WHERE id = ? LIMIT 1').get(String(id));
+    const row = db.prepare('SELECT * FROM products WHERE id = ? LIMIT 1').get(String(id)) as ProductRow | undefined;
     return Promise.resolve(_buildDoc(row));
   },
 
-  /**
-   * Delete a product by ID — returns true if deleted, false if not found
-   */
-  deleteById(id) {
+  deleteById(id: string | number): Promise<boolean> {
     const db   = getDB();
     const info = db.prepare('DELETE FROM products WHERE id = ?').run(String(id));
     return Promise.resolve(info.changes > 0);
   },
 };
 
-module.exports = Product;
+export default Product;

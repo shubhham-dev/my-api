@@ -1,15 +1,15 @@
 // ─────────────────────────────────────────
 //  Product Routes  +  Swagger Annotations
 // ─────────────────────────────────────────
-const express = require('express');
-const router  = express.Router();
-
-const {
+import { Router } from 'express';
+import {
   createProduct, getAllProducts, getProductById, updateProduct, deleteProduct,
-} = require('../controllers/product.controller');
-const { protect, restrictTo } = require('../middlewares/auth.middleware');
-const { validate } = require('../middlewares/validate.middleware');
-const { createProductSchema, updateProductSchema } = require('../validators/product.validators');
+} from '../controllers/product.controller';
+import { protect, restrictTo } from '../middlewares/auth.middleware';
+import { validate } from '../middlewares/validate.middleware';
+import { createProductSchema, updateProductSchema } from '../validators/product.validators';
+
+const router = Router();
 
 /**
  * @swagger
@@ -17,8 +17,6 @@ const { createProductSchema, updateProductSchema } = require('../validators/prod
  *   name: Products
  *   description: Product management – create, browse, update, delete
  */
-
-// ────────────────────────────────────────────────────────────
 
 /**
  * @swagger
@@ -225,4 +223,4 @@ router.put('/:id', protect, restrictTo('admin'), validate(updateProductSchema), 
  */
 router.delete('/:id', protect, restrictTo('admin'), deleteProduct);
 
-module.exports = router;
+export default router;

@@ -1,10 +1,10 @@
 // ─────────────────────────────────────────
-//  DAY 2 — Application Entry Point
+//  Application Entry Point
 // ─────────────────────────────────────────
-require('dotenv').config();
-const app              = require('./src/app');
-const { connectDB }    = require('./src/config/db');
-const logger           = require('./src/utils/logger');
+import 'dotenv/config';
+import app from './src/app';
+import { connectDB } from './src/config/db';
+import logger from './src/utils/logger';
 
 const PORT = process.env.PORT || 3000;
 

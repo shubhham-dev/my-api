@@ -1,36 +1,31 @@
 // ─────────────────────────────────────────
-//  DAY 3 — Winston Logger
+//  Winston Logger
 // ─────────────────────────────────────────
-const { createLogger, format, transports } = require('winston');
+import { createLogger, format, transports } from 'winston';
+
 const { combine, timestamp, printf, colorize, errors } = format;
 
 const isDev = process.env.NODE_ENV !== 'production';
 
-// Custom log line format
-const logFormat = printf(({ level, message, timestamp, stack }) => {
-  return `${timestamp} [${level}]: ${stack || message}`;
+const logFormat = printf(({ level, message, timestamp: ts, stack }) => {
+  return `${ts} [${level}]: ${stack || message}`;
 });
 
 const logger = createLogger({
   level: isDev ? 'debug' : 'info',
   format: combine(
     timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }),
-    errors({ stack: true }), // captures stack trace on Error objects
+    errors({ stack: true }),
     isDev ? colorize() : format.uncolorize(),
-    logFormat
+    logFormat,
   ),
   transports: [
-    // Console – always on
     new transports.Console(),
-
-    // Persist all info+ logs
     new transports.File({
       filename: 'logs/app.log',
-      maxsize: 5 * 1024 * 1024, // 5 MB
+      maxsize: 5 * 1024 * 1024,
       maxFiles: 5,
     }),
-
-    // Persist error-only logs
     new transports.File({
       filename: 'logs/error.log',
       level: 'error',
@@ -40,4 +35,4 @@ const logger = createLogger({
   ],
 });
 
-module.exports = logger;
+export default logger;

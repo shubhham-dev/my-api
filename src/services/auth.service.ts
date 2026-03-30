@@ -7,24 +7,25 @@
 //  D — Dependency Inversion: controller depends on this abstraction,
 //      not directly on User model or bcrypt
 // ─────────────────────────────────────────
-const jwt    = require('jsonwebtoken');
-const bcrypt = require('bcryptjs');
-const User   = require('../models/user.model');
-const logger = require('../utils/logger');
-const {
-  ConflictError,
-  UnauthorizedError,
-  NotFoundError,
-} = require('../errors/AppError');
+import jwt from 'jsonwebtoken';
+import bcrypt from 'bcryptjs';
+import User from '../models/user.model';
+import logger from '../utils/logger';
+import { ConflictError, UnauthorizedError, NotFoundError } from '../errors/AppError';
 
-// ── Private helper – sign a JWT ────────────────────────────
-const _signToken = (id) =>
-  jwt.sign({ id }, process.env.JWT_SECRET, {
-    expiresIn: process.env.JWT_EXPIRES_IN || '7d',
+export interface UserPayload {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+}
+
+const _signToken = (id: string): string =>
+  jwt.sign({ id }, process.env.JWT_SECRET!, {
+    expiresIn: (process.env.JWT_EXPIRES_IN || '7d') as jwt.SignOptions['expiresIn'],
   });
 
-// ── Private helper – shape the user payload sent to client ─
-const _userPayload = (user) => ({
+const _userPayload = (user: { _id: string; name: string; email: string; role: string }): UserPayload => ({
   id:    user._id,
   name:  user.name,
   email: user.email,
@@ -32,11 +33,7 @@ const _userPayload = (user) => ({
 });
 
 const AuthService = {
-  /**
-   * Register a new user.
-   * @returns {{ user, token }}
-   */
-  async register({ name, email, password }) {
+  async register({ name, email, password }: { name: string; email: string; password: string }): Promise<{ user: UserPayload; token: string }> {
     const existing = await User.findOne({ email });
     if (existing) throw new ConflictError('Email already registered');
 
@@ -47,11 +44,7 @@ const AuthService = {
     return { user: _userPayload(user), token };
   },
 
-  /**
-   * Authenticate a user with email + password.
-   * @returns {{ user, token }}
-   */
-  async login({ email, password }) {
+  async login({ email, password }: { email: string; password: string }): Promise<{ user: UserPayload; token: string }> {
     const user = await User.findOne({ email }).select('+password');
     if (!user || !(await user.comparePassword(password))) {
       throw new UnauthorizedError('Invalid email or password');
@@ -62,21 +55,14 @@ const AuthService = {
     return { user: _userPayload(user), token };
   },
 
-  /**
-   * Return the profile of an already-authenticated user.
-   * @param {object} authUser  req.user attached by protect middleware
-   * @returns {{ user }}
-   */
-  getProfile(authUser) {
+  getProfile(authUser: { _id: string; name: string; email: string; role: string }): { user: UserPayload } {
     return { user: _userPayload(authUser) };
   },
 
-  /**
-   * Update name / email for the authenticated user.
-   * @returns {{ user }}
-   */
-  async updateProfile(authUserId, { name, email }) {
-    // Guard: new email must not already belong to a different account
+  async updateProfile(
+    authUserId: string,
+    { name, email }: { name?: string; email?: string },
+  ): Promise<{ user: UserPayload }> {
     if (email) {
       const existing = await User.findOne({ email });
       if (existing && existing._id !== String(authUserId)) {
@@ -84,7 +70,7 @@ const AuthService = {
       }
     }
 
-    const updates = {};
+    const updates: Partial<{ name: string; email: string }> = {};
     if (name)  updates.name  = name;
     if (email) updates.email = email;
 
@@ -95,13 +81,12 @@ const AuthService = {
     return { user: _userPayload(user) };
   },
 
-  /**
-   * Change the authenticated user's password.
-   */
-  async changePassword(authUser, { currentPassword, newPassword }) {
-    // Re-fetch with password field to verify
+  async changePassword(
+    authUser: { _id: string; email: string },
+    { currentPassword, newPassword }: { currentPassword: string; newPassword: string },
+  ): Promise<void> {
     const user = await User.findOne({ email: authUser.email }).select('+password');
-    if (!(await user.comparePassword(currentPassword))) {
+    if (!user || !(await user.comparePassword(currentPassword))) {
       throw new UnauthorizedError('Current password is incorrect');
     }
 
@@ -111,4 +96,4 @@ const AuthService = {
   },
 };
 
-module.exports = AuthService;
+export default AuthService;

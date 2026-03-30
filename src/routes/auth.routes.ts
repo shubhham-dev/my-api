@@ -1,20 +1,15 @@
 // ─────────────────────────────────────────
-//  DAY 2 — Auth Routes
-//  DAY 3 — Protected /me route + Swagger annotations
+//  Auth Routes  +  Swagger Annotations
 // ─────────────────────────────────────────
-const express = require('express');
-const router = express.Router();
-
-const { register, login, getMe, updateProfile, changePassword } = require('../controllers/auth.controller');
-const { protect } = require('../middlewares/auth.middleware');
-const { validate } = require('../middlewares/validate.middleware');
-const {
+import { Router } from 'express';
+import { register, login, getMe, updateProfile, changePassword } from '../controllers/auth.controller';
+import { protect } from '../middlewares/auth.middleware';
+import { validate } from '../middlewares/validate.middleware';
+import {
   registerSchema, loginSchema, updateProfileSchema, changePasswordSchema,
-} = require('../validators/auth.validators');
+} from '../validators/auth.validators';
 
-// ────────────────────────────────────────────────────────────
-//  SWAGGER ANNOTATIONS
-// ────────────────────────────────────────────────────────────
+const router = Router();
 
 /**
  * @swagger
@@ -229,4 +224,4 @@ router.put('/me', protect, validate(updateProfileSchema), updateProfile);
  */
 router.put('/me/change-password', protect, validate(changePasswordSchema), changePassword);
 
-module.exports = router;
+export default router;
