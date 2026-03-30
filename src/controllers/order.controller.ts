@@ -1,7 +1,7 @@
 // Order Controller — HTTP layer only
 import { Request, Response, NextFunction } from 'express';
-import OrderService from '../services/order.service';
-import { OrderStatus } from '../models/order.model';
+import OrderService from '../services/order.service.js';
+import { OrderStatus } from '../models/order.model.js';
 
 export const createOrder = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {

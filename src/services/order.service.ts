@@ -7,11 +7,11 @@
 //  D — Controller depends on this abstraction,
 //      not directly on Order, Cart, or Product models
 // ─────────────────────────────────────────
-import Order, { OrderDoc, OrderStatus } from '../models/order.model';
-import Cart from '../models/cart.model';
-import Product from '../models/product.model';
-import logger from '../utils/logger';
-import { NotFoundError, BadRequestError, ForbiddenError } from '../errors/AppError';
+import Order, { OrderDoc, OrderStatus } from '../models/order.model.js';
+import Cart from '../models/cart.model.js';
+import Product from '../models/product.model.js';
+import logger from '../utils/logger.js';
+import { NotFoundError, BadRequestError, ForbiddenError } from '../errors/AppError.js';
 
 const CANCELLABLE: OrderStatus[] = ['pending', 'processing'];
 

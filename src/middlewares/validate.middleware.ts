@@ -3,7 +3,7 @@
 // ─────────────────────────────────────────
 import { Request, Response, NextFunction } from 'express';
 import { ZodTypeAny } from 'zod';
-import { AppError } from '../errors/AppError';
+import { AppError } from '../errors/AppError.js';
 
 export const validate =
   (schema: ZodTypeAny) =>

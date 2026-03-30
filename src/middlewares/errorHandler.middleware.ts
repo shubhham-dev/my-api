@@ -2,8 +2,8 @@
 //  Global Error Handler Middleware
 // ─────────────────────────────────────────
 import { Request, Response, NextFunction } from 'express';
-import logger from '../utils/logger';
-import { AppError } from '../errors/AppError';
+import logger from '../utils/logger.js';
+import { AppError } from '../errors/AppError.js';
 
 // Convenience type for errors that may carry extra Mongoose / SQLite properties
 type AnyError = Error & Record<string, any>;

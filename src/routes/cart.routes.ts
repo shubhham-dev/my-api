@@ -3,10 +3,10 @@
 //  All routes require authentication
 // ─────────────────────────────────────────
 import { Router } from 'express';
-import { addItem, getCart, updateQuantity, removeItem, clearCart } from '../controllers/cart.controller';
-import { protect } from '../middlewares/auth.middleware';
-import { validate } from '../middlewares/validate.middleware';
-import { addItemSchema, updateQuantitySchema } from '../validators/cart.validators';
+import { addItem, getCart, updateQuantity, removeItem, clearCart } from '../controllers/cart.controller.js';
+import { protect } from '../middlewares/auth.middleware.js';
+import { validate } from '../middlewares/validate.middleware.js';
+import { addItemSchema, updateQuantitySchema } from '../validators/cart.validators.js';
 
 const router = Router();
 

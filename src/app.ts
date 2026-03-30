@@ -3,14 +3,14 @@
 // ─────────────────────────────────────────
 import express from 'express';
 import cors from 'cors';
-import logger from './utils/logger';
-import setupSwagger from './config/swagger';
-import authRoutes from './routes/auth.routes';
-import productRoutes from './routes/product.routes';
-import cartRoutes from './routes/cart.routes';
-import orderRoutes from './routes/order.routes';
-import globalErrorHandler from './middlewares/errorHandler.middleware';
-import { NotFoundError } from './errors/AppError';
+import logger from './utils/logger.js';
+import setupSwagger from './config/swagger.js';
+import authRoutes from './routes/auth.routes.js';
+import productRoutes from './routes/product.routes.js';
+import cartRoutes from './routes/cart.routes.js';
+import orderRoutes from './routes/order.routes.js';
+import globalErrorHandler from './middlewares/errorHandler.middleware.js';
+import { NotFoundError } from './errors/AppError.js';
 
 const app = express();
 

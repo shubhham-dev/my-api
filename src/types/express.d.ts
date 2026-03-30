@@ -1,4 +1,4 @@
-import { UserDoc } from '../models/user.model';
+import { UserDoc } from '../models/user.model.js';
 
 declare global {
   namespace Express {

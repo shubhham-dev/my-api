@@ -3,8 +3,8 @@
 // ─────────────────────────────────────────
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
-import User from '../models/user.model';
-import { UnauthorizedError, ForbiddenError } from '../errors/AppError';
+import User from '../models/user.model.js';
+import { UnauthorizedError, ForbiddenError } from '../errors/AppError.js';
 
 export const protect = async (req: Request, _res: Response, next: NextFunction): Promise<void> => {
   try {

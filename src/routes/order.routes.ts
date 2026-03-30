@@ -8,10 +8,10 @@ import {
   getOrderById,
   updateStatus,
   cancelOrder,
-} from '../controllers/order.controller';
-import { protect, restrictTo } from '../middlewares/auth.middleware';
-import { validate } from '../middlewares/validate.middleware';
-import { createOrderSchema, updateStatusSchema } from '../validators/order.validators';
+} from '../controllers/order.controller.js';
+import { protect, restrictTo } from '../middlewares/auth.middleware.js';
+import { validate } from '../middlewares/validate.middleware.js';
+import { createOrderSchema, updateStatusSchema } from '../validators/order.validators.js';
 
 const router = Router();
 

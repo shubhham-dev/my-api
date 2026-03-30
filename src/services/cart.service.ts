@@ -7,10 +7,10 @@
 //  D — Controller depends on this abstraction,
 //      not directly on Cart or Product models
 // ─────────────────────────────────────────
-import Cart, { CartItemDoc } from '../models/cart.model';
-import Product from '../models/product.model';
-import logger from '../utils/logger';
-import { NotFoundError, BadRequestError } from '../errors/AppError';
+import Cart, { CartItemDoc } from '../models/cart.model.js';
+import Product from '../models/product.model.js';
+import logger from '../utils/logger.js';
+import { NotFoundError, BadRequestError } from '../errors/AppError.js';
 
 const CartService = {
   async addItem(

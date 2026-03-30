@@ -1,6 +1,6 @@
 // Product Controller — HTTP layer only
 import { Request, Response, NextFunction } from 'express';
-import ProductService from '../services/product.service';
+import ProductService from '../services/product.service.js';
 
 export const createProduct = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {

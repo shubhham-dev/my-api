@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────
 //  SQLite Cart Model
 // ─────────────────────────────────────────
-import { getDB } from '../config/db';
+import { getDB } from '../config/db.js';
 
 interface CartRow {
   id: number;

@@ -7,9 +7,9 @@
 //  D — Dependency Inversion: controller depends on this service,
 //      not directly on Product model
 // ─────────────────────────────────────────
-import Product, { ProductDoc, FindAllResult } from '../models/product.model';
-import logger from '../utils/logger';
-import { NotFoundError } from '../errors/AppError';
+import Product, { ProductDoc, FindAllResult } from '../models/product.model.js';
+import logger from '../utils/logger.js';
+import { NotFoundError } from '../errors/AppError.js';
 
 const ProductService = {
   async create(data: {

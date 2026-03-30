@@ -2,9 +2,9 @@
 //  Application Entry Point
 // ─────────────────────────────────────────
 import 'dotenv/config';
-import app from './src/app';
-import { connectDB } from './src/config/db';
-import logger from './src/utils/logger';
+import app from './src/app.js';
+import { connectDB } from './src/config/db.js';
+import logger from './src/utils/logger.js';
 
 const PORT = process.env.PORT || 3000;
 

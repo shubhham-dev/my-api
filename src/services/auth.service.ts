@@ -9,9 +9,9 @@
 // ─────────────────────────────────────────
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
-import User from '../models/user.model';
-import logger from '../utils/logger';
-import { ConflictError, UnauthorizedError, NotFoundError } from '../errors/AppError';
+import User from '../models/user.model.js';
+import logger from '../utils/logger.js';
+import { ConflictError, UnauthorizedError, NotFoundError } from '../errors/AppError.js';
 
 export interface UserPayload {
   id: string;

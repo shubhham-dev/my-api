@@ -2,7 +2,7 @@
 //  SQLite User Model
 // ─────────────────────────────────────────
 import bcrypt from 'bcryptjs';
-import { getDB } from '../config/db';
+import { getDB } from '../config/db.js';
 
 // Raw SQLite row shape
 interface UserRow {

@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────
 //  SQLite Order Model
 // ─────────────────────────────────────────
-import { getDB } from '../config/db';
+import { getDB } from '../config/db.js';
 
 export type OrderStatus = 'pending' | 'processing' | 'shipped' | 'delivered' | 'cancelled';
 

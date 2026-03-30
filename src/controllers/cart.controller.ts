@@ -1,6 +1,6 @@
 // Cart Controller — HTTP layer only
 import { Request, Response, NextFunction } from 'express';
-import CartService from '../services/cart.service';
+import CartService from '../services/cart.service.js';
 
 export const addItem = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {

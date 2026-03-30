@@ -2,12 +2,12 @@
 //  Auth Routes  +  Swagger Annotations
 // ─────────────────────────────────────────
 import { Router } from 'express';
-import { register, login, getMe, updateProfile, changePassword } from '../controllers/auth.controller';
-import { protect } from '../middlewares/auth.middleware';
-import { validate } from '../middlewares/validate.middleware';
+import { register, login, getMe, updateProfile, changePassword } from '../controllers/auth.controller.js';
+import { protect } from '../middlewares/auth.middleware.js';
+import { validate } from '../middlewares/validate.middleware.js';
 import {
   registerSchema, loginSchema, updateProfileSchema, changePasswordSchema,
-} from '../validators/auth.validators';
+} from '../validators/auth.validators.js';
 
 const router = Router();
 

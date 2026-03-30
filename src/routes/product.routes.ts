@@ -4,10 +4,10 @@
 import { Router } from 'express';
 import {
   createProduct, getAllProducts, getProductById, updateProduct, deleteProduct,
-} from '../controllers/product.controller';
-import { protect, restrictTo } from '../middlewares/auth.middleware';
-import { validate } from '../middlewares/validate.middleware';
-import { createProductSchema, updateProductSchema } from '../validators/product.validators';
+} from '../controllers/product.controller.js';
+import { protect, restrictTo } from '../middlewares/auth.middleware.js';
+import { validate } from '../middlewares/validate.middleware.js';
+import { createProductSchema, updateProductSchema } from '../validators/product.validators.js';
 
 const router = Router();
 
